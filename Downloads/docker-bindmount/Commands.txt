@@ -1,0 +1,82 @@
+﻿Commands run on ec2:
+
+
+TO install Docker Compose:
+
+
+ docker --version
+ docker compose version
+ dnf install docker-compose-plugin -y
+
+
+curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 -o /usr/local/lib/docker/cli-plugins/docker-compose
+
+
+
+
+
+
+Verified the docker compose version:
+
+
+ docker compose version
+#Docker Compose version v5.8.1
+
+
+mkdir docker-bindmount
+cd docker-bindmount
+mkdir html
+ls -l
+vi html/index.html
+
+
+To verify the html page:
+
+
+cat html/index.html
+
+
+Create a compose file:
+
+
+vi docker-compose.yml
+cat docker-compose.yml
+
+
+Run the compose to create a container:
+ docker compose up -d
+
+
+Verfiy the container:
+ docker ps
+
+
+Verify at terminal level:
+ curl http://localhost:8080
+
+
+Inspect to see the access: (readonly)
+ docker inspect bindmount-nginx
+
+
+
+
+
+Tried creating a file inside the mounted directory from the container and confirmed that the operation failed:
+
+
+docker exec bindmount-nginx sh -c "touch /usr/share/nginx/html/test.txt"
+
+
+
+
+Commands run on putty:
+Connect the instance with the putty
+Go to the docker-bindmount folder:
+
+
+cd /home/ec2-user/docker-bindmount
+
+
+Make a change in the file:
+vi html/index.html
